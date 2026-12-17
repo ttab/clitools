@@ -374,11 +374,13 @@ func (ac *ConfigurationHandler) GetAccessToken(
 		callbackErr error
 	)
 
-	server.Handler = handlerFunc(&callbackErr, func(w http.ResponseWriter, r *http.Request) (outErr error) {
+	server.Handler = handlerFunc(&callbackErr, func(
+		w http.ResponseWriter, r *http.Request,
+	) (outErr error) {
 		// Close when we're done, but spin out, as close waits for
 		// handlers to finish.
 		defer func() {
-			go server.Close() //nolint: errcheck
+			go server.Close()
 		}()
 
 		q := r.URL.Query()

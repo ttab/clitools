@@ -52,10 +52,11 @@ func Example() {
 	enc.SetIndent("", "  ")
 
 	fmt.Println("Current token:")
+
 	_ = enc.Encode(token)
 }
 
-func TestExample(t *testing.T) {
+func TestExample(_ *testing.T) {
 	if !testing.Verbose() {
 		return
 	}

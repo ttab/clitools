@@ -21,7 +21,12 @@ func UserConfigDir() (string, error) {
 		return ucDir, nil
 	}
 
-	return os.UserConfigDir()
+	dir, err := os.UserConfigDir()
+	if err != nil {
+		return "", fmt.Errorf("get user config directory: %w", err)
+	}
+
+	return dir, nil
 }
 
 // LoadEnv loads any ".env" (override by setting DOT_ENV) in the current path

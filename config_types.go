@@ -28,7 +28,7 @@ func (ec EnvConfiguration) configured() bool {
 }
 
 type OIDCEnvironment struct {
-	Refreshed time.Time   `json:"refreshed,omitempty,omitzero"`
+	Refreshed time.Time   `json:"refreshed,omitzero"`
 	ConfigURL string      `json:"oidc_config_url,omitempty"`
 	Config    *OIDCConfig `json:"oidc_config"`
 }
