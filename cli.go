@@ -50,7 +50,7 @@ func ConfigureCliCommands(name string, clientID string) *cli.Command {
 			{
 				Name:  "list",
 				Usage: "List configured environments",
-				Action: func(ctx context.Context, c *cli.Command) error {
+				Action: func(_ context.Context, _ *cli.Command) error {
 					return listEnvironments(name, clientID, os.Stdout)
 				},
 			},
@@ -203,6 +203,7 @@ func buildEnvironmentList(name, clientID string, useColor bool) (string, error) 
 		config, err := readEnvConfig(baseDir, envName)
 		if err != nil {
 			fmt.Fprintf(&b, "%s: error: %v\n", envName, err)
+
 			continue
 		}
 
@@ -216,6 +217,7 @@ func buildEnvironmentList(name, clientID string, useColor bool) (string, error) 
 		handler, err := NewConfigurationHandler(name, clientID, envName)
 		if err != nil {
 			fmt.Fprintf(&b, "%s: error: %v\n", envName, err)
+
 			continue
 		}
 

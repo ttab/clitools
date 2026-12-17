@@ -3,6 +3,16 @@
 All notable changes after v1.0.0 are documented here. Entries are derived from
 the release tags; the linked commits and PRs hold the detail.
 
+## [v1.1.2] - 2026-12-17
+
+**Breaking (toolchain):** the `go` directive is now 1.26.0, up from 1.25.7, so
+building against clitools needs Go 1.26 or later.
+
+Changes:
+
+- Dependency upgrades: urfave/cli to v3.15.2 and golang.org/x/oauth2 to
+  v0.38.0. (#1)
+
 ## [v1.1.1] - 2026-10-13
 
 - `configure` takes the environment from an `--env` set on a parent command

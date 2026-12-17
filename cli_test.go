@@ -74,8 +74,12 @@ func TestConfigureTakesEnvFromParent(t *testing.T) {
 			wantEnv: "from-root",
 		},
 		{
-			name:    "env on configure wins",
-			args:    []string{"app", "--env", "from-root", "configure", "--env", "from-configure", "--base-url", "https://configure.example.com"},
+			name: "env on configure wins",
+			args: []string{
+				"app", "--env", "from-root",
+				"configure", "--env", "from-configure",
+				"--base-url", "https://configure.example.com",
+			},
 			wantEnv: "from-configure",
 		},
 		{
